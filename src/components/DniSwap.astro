@@ -32,10 +32,16 @@ import { brand } from "~/lib/brand";
             a.setAttribute("href", "tel:" + toRaw);
           }
         });
-        // rankai:dni-data-phone: CSS-printed numbers (the header's stacked call button) live in data-phone
-        document.querySelectorAll("[data-phone]").forEach(function (el) {
-          var v = el.getAttribute("data-phone") || "";
-          if (v.indexOf(fromFmt) !== -1) el.setAttribute("data-phone", v.split(fromFmt).join(toFmt));
+        // rankai:dni-data-attrs (CSM 11-29): CSS prints numbers from data-* attributes
+        // (the header's stacked call button: content: attr(data-phone)); every data-*
+        // attribute holding the number is rewritten, not only data-phone
+        document.querySelectorAll("body *").forEach(function (el) {
+          for (var k = 0; k < el.attributes.length; k++) {
+            var at = el.attributes[k];
+            if (at.name.indexOf("data-") === 0 && at.value.indexOf(fromFmt) !== -1) {
+              el.setAttribute(at.name, at.value.split(fromFmt).join(toFmt));
+            }
+          }
         });
         var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         var hits = [];
