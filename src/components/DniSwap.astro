@@ -26,6 +26,16 @@ import { brand } from "~/lib/brand";
   }}>
     (function () {
       function swap(fromFmt, fromRaw, toFmt, toRaw) {
+        // rankai:dni-variants (CSM 11-29, HomeLyft/Restoration Resource): page copy may print the number
+        // as "(xxx) xxx-xxxx" or "+1xxxxxxxxxx" whatever brand.phone holds; swap every form
+        if (!swap.inner) {
+          var d = String(fromRaw || "").replace(/\D/g, "").slice(-10);
+          if (d.length === 10) {
+            ["(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6), "+1" + d].forEach(function (v) {
+              if (v !== fromFmt) { swap.inner = true; try { swap(v, fromRaw, toFmt, toRaw); } finally { swap.inner = false; } }
+            });
+          }
+        }
         document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
           var href = a.getAttribute("href") || "";
           if (href.indexOf(fromRaw) !== -1 || href === "tel:" + fromFmt) {
