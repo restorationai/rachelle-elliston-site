@@ -40,6 +40,19 @@ When you authorize us in writing to communicate with your insurance carrier, we 
 
 Desert Valley Contracting Inc operates as a licensed contractor under Nevada state regulations. Our liability is limited to the scope of work described in the signed work-authorization form. We are not responsible for pre-existing conditions, concealed damage not reasonably discoverable during the estimate process, or conditions caused by events outside our control after work is completed. Nothing in these terms limits liability that cannot be waived under applicable Nevada law.
 
+## SMS / Text Messaging Terms
+
+Desert Valley Contracting Inc runs the Desert Valley Restoration customer care text program for customers and people who ask us to contact them about our services. By providing your mobile number and opting in (for example, by checking the text consent box on our contact or estimate form, or by asking us on a call to text you), you agree to these terms.
+
+- **Program:** Desert Valley Restoration customer care texts about your request: confirmations, scheduling, appointment reminders, technician arrival times, job updates, and follow-up after the job. We do not send marketing texts to anyone who has not separately opted in to them.
+- **Message frequency:** Message frequency varies.
+- **Cost:** Msg and data rates may apply.
+- **Opting out and help:** Reply STOP to opt out, HELP for help. After STOP you will receive one final message confirming you have been unsubscribed, and no further texts will be sent unless you opt in again.
+- **Support:** call us at (702) 633-5033 or email relliston@desertvalleyco.com.
+- **Not a condition of purchase:** consent to receive text messages is not a condition of purchasing any goods or services from us.
+- **Carriers:** Carriers are not liable for delayed or undelivered messages.
+- **Privacy:** we never share or sell your mobile number or your text messaging opt-in data and consent with third parties or affiliates for marketing purposes. See our [Privacy Policy](/privacy/).
+
 ## Dispute Resolution
 
 If a dispute arises from a service we have performed, the parties agree to first attempt resolution through direct written communication. If that does not resolve the matter, disputes will be handled in accordance with Nevada law and in a venue appropriate to Clark County. The signed work-authorization form for your specific project may contain additional dispute resolution provisions that take precedence over this general statement.
