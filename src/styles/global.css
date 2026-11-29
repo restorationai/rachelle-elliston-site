@@ -55,7 +55,7 @@
     @apply btn bg-primary-600 text-white hover:bg-dark-700;
   }
   .btn-accent {
-    @apply btn bg-accent text-white hover:opacity-90;
+    @apply btn bg-accent text-accent-fg hover:opacity-90;
   }
   .btn-outline {
     @apply btn border border-dark/30 text-dark-900 hover:bg-dark-900 hover:text-white;
