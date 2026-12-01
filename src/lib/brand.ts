@@ -85,15 +85,15 @@ export const brand = {
   credentialsLine: [{"text": "Licensed in NV (#0072652-B & B6)"}, {"text": "IICRC-certified technicians (AMRT, FSRT, WRT, ASD)"}, {"text": "IICRC Certified Firm"}, {"text": "OSHA Trained"}] as { text: string; url?: string }[],
   // GBP rating fields — synced from the live Google Business Profile by
   // scripts/sync_brand_reviews.py; never hand-edited (real ratings only).
-  gbpRatingValue: "4.4",
-  gbpReviewCount: "114",
+  gbpRatingValue: "4.5",
+  gbpReviewCount: "115",
   gbpReviews: [
+    { author: "Joe", rating: 5, text: "Honest, reliable and quick to respond. Great communicators with no surprises . Highly recommended.", when: "November 2026" },
     { author: "Uncle", rating: 5, text: "Only 1 small complaint. I borrowed a plug from the office to put over the sewer line. You said you would drop it by when in the neighborhood. I am still waiting.", when: "November 2026" },
     { author: "Carolyn", rating: 5, text: "They were very professional and the work was finished in a timely manner. They were always willing to answer your questions and they were easy to contact.", when: "November 2026" },
     { author: "Kathleen", rating: 4, text: "They showed up on time and they were very professional.", when: "November 2026" },
     { author: "Kevin", rating: 5, text: "I retained Desert Valley Contracting to repair and remodel our newly purchased property in LV. We live out of state and the project manager, Rudy, kept me updated all along. He also shared photos of the work in progress and addressed anything that we needed. It was great working with them on this…", when: "November 2026" },
     { author: "Barbara", rating: 4, text: "We had major interior water damage and they did a good job boxing everything up, removing damaged drywall and cabinets, cleanup, etc. We are going to have them continue with the restoration of the interior.", when: "November 2026" },
-    { author: "Wendy", rating: 5, text: "Had a good experience with each team.", when: "November 2026" },
   ] as { author: string; rating: number; text: string; when: string }[],
   tagline: "24/7 restoration services in North Las Vegas, NV.",
   ctaLabel: "24/7 Emergency Line",
