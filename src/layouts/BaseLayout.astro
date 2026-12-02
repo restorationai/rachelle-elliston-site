@@ -77,7 +77,13 @@ function fitTitle(raw: string): string {
   // 4) Last resort: truncate on a word boundary.
   const cut = t.slice(0, MAX + 1);
   const space = cut.lastIndexOf(" ");
-  return (space > 40 ? cut.slice(0, space) : t.slice(0, MAX)).trim();
+  let out = (space > 40 ? cut.slice(0, space) : t.slice(0, MAX)).trim();
+  // never end on a dangling connector ("...North Las Vegas, NV & the Las Vegas",
+  // Desert Valley 12-02): back off to the last whole phrase
+  const amp = out.lastIndexOf(" & ");
+  if (amp > 30 && t.length > out.length) out = out.slice(0, amp);
+  out = out.replace(/(?:\s+(?:&|and|the|of|in|for|to|\||-))+\s*$/i, "").replace(/[\s,;:]+$/, "");
+  return out.trim();
 }
 const pageTitle = fitTitle(title);
 
