@@ -54,6 +54,27 @@ const json = (body: unknown, status = 200) =>
 const clean = (v: unknown, max: number) =>
   String(v ?? "").replace(/\s+/g, " ").trim().slice(0, max);
 
+// The client's own switch for this alert (Santino 12-02, the app's Alerts and
+// notifications section): integration_settings.call_alerts.website_lead. Only
+// an explicit false turns it off; missing or unreadable is on, so a lookup
+// failure never drops a lead alert. Off skips the client email + text only;
+// the lead is still saved to the app and the customer still gets their replies.
+async function websiteLeadAlertOn(env: Env): Promise<boolean> {
+  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY || !env.COMPANY_ID) return true;
+  try {
+    const r = await fetch(
+      `${env.SUPABASE_URL}/rest/v1/companies?id=eq.${env.COMPANY_ID}&select=integration_settings&limit=1`,
+      { headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` } }
+    );
+    if (!r.ok) return true;
+    const rows = (await r.json()) as
+      { integration_settings?: { call_alerts?: { website_lead?: unknown } } }[] | null;
+    return rows?.[0]?.integration_settings?.call_alerts?.website_lead !== false;
+  } catch {
+    return true;
+  }
+}
+
 // Who gets the lead email. Live value comes from the app DB so the client can
 // change it without a site redeploy: companies.email -> companies.transfer_primary_email
 // -> brand.email (baked-in fallback).
@@ -375,11 +396,14 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     return json({ ok: false, error: "missing-required-fields" }, 400);
   }
 
+  const alertOn = await websiteLeadAlertOn(env);
   const toEmail = await resolveRecipient(env).catch(() => (brand.email || "").trim());
 
   const [email, sms, db, prospectSms, autoReply] = await Promise.all([
-    sendEmail(env, lead, toEmail).catch((e) => `error:${String(e).slice(0, 200)}`),
-    sendSms(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`),
+    alertOn ? sendEmail(env, lead, toEmail).catch((e) => `error:${String(e).slice(0, 200)}`)
+      : Promise.resolve("skipped:alert-off"),
+    alertOn ? sendSms(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`)
+      : Promise.resolve("skipped:alert-off"),
     insertContact(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`),
     sendProspectSms(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`),
     sendLeadAutoReply(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`),
@@ -411,7 +435,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   // Email is the primary delivery channel; SMS + DB are best-effort extras.
-  const ok = email === "sent";
+  // A client who switched lead alerts off still gets a clean 200.
+  const ok = email === "sent" || email === "skipped:alert-off";
   const body: Record<string, unknown> = { ok, email, sms, db, prospect_sms: prospectSms, auto_reply: autoReply };
   // Diagnostic only: expose the resolved recipient on explicit TEST submissions
   // so re-tests can verify routing. Never included on real leads.
