@@ -140,12 +140,31 @@ async function sendEmail(env: Env, lead: Record<string, string>, toEmail: string
   return `error:${r.status}:${(await r.text()).slice(0, 200)}`;
 }
 
+// Contact-scam gate (Grizzly/Brian 2026-12-04: "You are responding to a scam
+// email"). The classic contractor scam ("Renovation Proposal Request ...
+// contact me only on WhatsApp", "I am hearing impaired, email only") gets
+// no automatic reply from us: our "We got your request" email went to one,
+// the scammer answered it, and the reply (reply-to = the client's inbox)
+// read to the client as us talking to scammers. The office alert and the
+// CRM row still go out, so a real lead is never lost; only OUR automatic
+// replies to the lead (email + text) are skipped.
+function looksLikeContactScam(lead: Record<string, string>): boolean {
+  const t = `${lead.name || ""} ${lead.city || ""} ${lead.description || ""}`
+    .toLowerCase().replace(/\s+/g, " ");
+  if (/\bwhats\s?app\b/.test(t) && /\bonly\b/.test(t)) return true;
+  if (/\b(contact|reach|text|email|message) me (only|strictly|exclusively)\b/.test(t)) return true;
+  if (/\b(hearing[- ]impaired|i am deaf|i'm deaf|i’m deaf|speech[- ]impaired)\b/.test(t)) return true;
+  if (/\brenovation proposal\b/.test(t)) return true;
+  return false;
+}
+
 async function sendLeadAutoReply(env: Env, lead: Record<string, string>): Promise<string> {
   // C13 (Santino 2026-09-16): the instant "we got it" email to the LEAD.
   // Transactional, once, only when they volunteered an email. Reply-to is
   // the business's real inbox so answering reaches the client directly.
   // The push to CALL mirrors the post-submit screen: an emergency lead who
   // calls converts; one who waits for a callback keeps shopping.
+  if (looksLikeContactScam(lead)) return "skipped:scam-pattern";
   if (!env.SENDGRID_API_KEY) return "skipped:no-key";
   const to = (lead.email || "").trim();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return "skipped:no-email";
@@ -290,6 +309,7 @@ async function sendProspectSms(env: Env, lead: Record<string, string>): Promise<
   // phone line — a submitted-then-called lead closes; one that waits for
   // a callback shops on.
   if (lead.sms_consent !== "yes") return "skipped:no-consent";
+  if (looksLikeContactScam(lead)) return "skipped:scam-pattern";
   if (!lead.phone) return "skipped:no-phone";
   const sender = await resolveSmsSender(env);
   if ("skip" in sender) return sender.skip;
