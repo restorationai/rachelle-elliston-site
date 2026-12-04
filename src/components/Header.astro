@@ -1,27 +1,25 @@
 ---
 import { brand } from "~/lib/brand";
 const is247 = /24\s*[\/x-]?\s*7|24 ?hours/i.test(String(brand.hours || ""));
-// BRAND NAME BESIDE THE LOGO, RENAMES ONLY (Santino 2026-11-21): shown only
-// when brand.headerName is true, which the rename flow sets from the
-// Citations Building stage on (scripts/header_name_rollout.py). Off = logo
-// only, exactly the header from before. A DBA's brand part is the public
-// name; its " - 24/7 ..." tail is the sub-line. Full registered name:
-// footer, legal pages, schema, llms.txt.
-const _dn = String(brand.displayName || "").replace(/\s+/g, " ").trim();
-const _dba = String((brand as { dbaName?: string }).dbaName || "").replace(/\s+/g, " ").trim();
-const [_dbaHead, ..._dbaTail] = _dba.split(/\s+[-\u2013\u2014]\s+|[-\u2013\u2014](?=\s*24\s*\/\s*7)/);
-const headerName = _dbaHead
-  ? _dbaHead.trim()
-  : _dn.replace(/[\s,]+(?:inc|llc|l\.l\.c|corp|corporation|co|ltd|pllc)\.?$/i, "").trim() || _dn;
-const descriptor = _dbaTail.join(" - ").trim();
-// shorter forms for a phone, used only when the full name cannot fit two lines
-const _sn = String((brand as { shortName?: string }).shortName || "").replace(/\s+/g, " ").trim();
-const nameShorter = [headerName.split(/\s+(?:&|and|of)\s+|,\s*/i)[0].trim(),
-  headerName.replace(/\.(?:com|net|us|co)$/i, "").replace(/\s+(?:services?|solutions|company|group|enterprises|specialists)$/i, "").trim(), _sn]
-  .filter((v, i, a) => v.replace(/^the\s+/i, "").split(" ").length >= 2 && v.length < headerName.length
-    && headerName.toLowerCase().startsWith(v.toLowerCase()) && a.indexOf(v) === i)
-  .join("|");
-const showHeaderName = Boolean((brand as { headerName?: boolean }).headerName) && Boolean(headerName);
+// HEADER NAME = THE FULL LONG-TAIL GOOGLE PROFILE NAME, OR NOTHING (Santino
+// 2026-12-04, scripts/header_name_rollout.py): shown only when the name is
+// brand + " - " + keywords: brand.dbaName, else brand.profileName (the main
+// Google profile), or on an office page (/locations/{office}/) that office's
+// own full profile name. A short name never shows (the logo already says it).
+// Brand on line 1 (bold), the keyword tail on line 2, in its own row under
+// the logo row; from 1024px it sits beside the logo when everything fits.
+const _sp = (v: unknown) => String(v || "").replace(/\s+/g, " ").trim();
+const _tailRe = /\s+[-\u2013\u2014|]\s+|[-\u2013\u2014](?=\s*24\s*\/\s*7)/;
+const _long = (v: string) => (_tailRe.test(v) ? v : "");
+const _office = (Astro.locals as { servingOffice?: { display_name?: string } }).servingOffice;
+const _officeName = Astro.url.pathname.startsWith("/locations/") ? _sp(_office?.display_name) : "";
+const fullName = _officeName
+  ? _long(_officeName)
+  : _long(_sp((brand as { dbaName?: string }).dbaName)) || _long(_sp((brand as { profileName?: string }).profileName));
+const [_nameHead, ..._nameTail] = fullName.split(_tailRe);
+const headerName = _sp(_nameHead);
+const descriptor = _sp(_nameTail.join(" - "));
+const showHeaderName = Boolean(headerName && descriptor);
 ---
 
 <header class="bg-white text-dark-900 sticky top-0 z-50 border-b border-dark/10 shadow-md">
@@ -29,12 +27,6 @@ const showHeaderName = Boolean((brand as { headerName?: boolean }).headerName) &
     <a href="/" class="flex items-center gap-2 sm:gap-3 no-underline text-dark-900 group min-w-0">
       {brand.logoUrl && (
         <img src={brand.logoUrl} alt={`${brand.displayName} logo`} class="h-10 sm:h-14 md:h-16 max-h-full w-auto max-w-[22vw] sm:max-w-none object-contain object-left group-hover:scale-105 transition-transform flex-shrink-0" width="64" height="64" loading="eager" />
-      )}
-      {showHeaderName && (
-        <span class="flex flex-col min-w-0 leading-tight">
-          <span data-rankai="brand-name" data-short={nameShorter || undefined} class="font-black normal-case sm:uppercase tracking-normal sm:tracking-wide text-[13px] sm:text-lg lg:text-base 2xl:text-xl">{headerName}</span>
-          {descriptor && <span data-rankai="name-descriptor" class="hidden md:block lg:hidden 2xl:block text-[11px] font-semibold normal-case opacity-70 max-w-[22rem] leading-snug">{descriptor}</span>}
-        </span>
       )}
     </a>
 
@@ -68,6 +60,14 @@ const showHeaderName = Boolean((brand as { headerName?: boolean }).headerName) &
     </div>
   </div>
 
+  {showHeaderName && (
+    <div data-rankai="name-row" class="container-wide max-sm:px-4 pb-2">
+      <a href="/" data-rankai="name-block" class="block no-underline text-current leading-snug text-[15px] sm:text-base font-normal normal-case tracking-normal">
+        <span data-rankai="brand-name" class="font-black">{headerName}</span><span data-rankai="name-sep"> - </span><span data-rankai="name-descriptor" class="font-semibold opacity-80 text-[0.875em]">{descriptor}</span>
+      </a>
+    </div>
+  )}
+
   <nav id="mobile-nav" class="lg:hidden hidden border-t border-dark/10 bg-white text-dark-900" aria-label="Mobile">
     <a href="/emergency/" class="block px-6 py-3.5 text-sm font-black uppercase tracking-widest text-primary-600 no-underline">Emergency</a>
     <a href="/services/" class="block px-6 py-3.5 text-sm font-black uppercase tracking-widest no-underline border-t border-dark/5">Services</a>
@@ -91,80 +91,65 @@ const showHeaderName = Boolean((brand as { headerName?: boolean }).headerName) &
   </script>
   <script is:inline>
     (function () {
-      // NAME FITS (standard header): at most two lines, never clipped
-      // mid-word, never under the nav; the name steps down, then the logo,
-      // never the call button. A name that cannot fit two lines shows its
-      // shorter form (data-short: the part before "&"/"and"/"of", then
-      // brand.shortName); the page source always carries the full name. A
-      // desktop nav too crowded to sit beside the name folds into the menu
-      // button for that width.
-      var nm = document.querySelector('[data-rankai="brand-name"]');
-      if (!nm) return;
-      var link = nm.closest("a"), img = link && link.querySelector("img"), lastW = -1;
-      var row = link && link.parentElement, hdr = nm.closest("header");
-      var dnav = hdr && hdr.querySelector("nav:not(#mobile-nav)");
-      var tog = document.getElementById("mobile-nav-toggle"), mnav = document.getElementById("mobile-nav");
-      var names = [nm.textContent].concat((nm.getAttribute("data-short") || "").split("|").filter(Boolean));
-      // a long run-together word may break at its own seam on a phone
-      // ("RestorationXpress" -> "Restoration" / "Xpress"), never mid-word
-      names = names.concat(names.map(function (s) {
-        return s.replace(/\S{12,}/g, function (w) { return w.replace(/([a-z])([A-Z])/g, "$1\u200b$2"); });
-      }).filter(function (s, i) { return s !== names[i]; }));
-      function lines() {
-        var cs = getComputedStyle(nm), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.25;
-        return Math.round(nm.offsetHeight / lh);
+      // HEADER NAME FIT (Santino 2026-12-04): the full long-tail name sits in
+      // its own row under the logo row, brand then keyword tail, two lines at
+      // most (the type steps down to fit, never under 11px). From 1024px it
+      // moves up beside the logo when the whole row fits: brand line 1, tail
+      // line 2, neither wrapping, nothing overlapping or pushed off the edge.
+      var blk = document.querySelector('[data-rankai="name-block"]');
+      if (!blk) return;
+      var below = blk.parentElement, hdr = blk.closest("header");
+      var bn = blk.querySelector('[data-rankai="brand-name"]');
+      var sep = blk.querySelector('[data-rankai="name-sep"]');
+      var tl = blk.querySelector('[data-rankai="name-descriptor"]');
+      var link = hdr && hdr.querySelector('a[href="/"]:not([data-rankai])');
+      var row = link && link.parentElement, lastW = -1;
+      function lines(el) {
+        var cs = getComputedStyle(el), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.375;
+        return Math.round(el.getBoundingClientRect().height / lh);
       }
-      function navOver() {
-        if (!dnav || !dnav.offsetWidth) return false;
-        var r = nm.getBoundingClientRect().right, k = dnav.children;
-        for (var i = 0; i < k.length; i++) if (k[i].offsetWidth && k[i].getBoundingClientRect().left < r - 1) return true;
-        return false;
+      function beside(on) {
+        if (on) { row.insertBefore(blk, link.nextSibling); } else { below.appendChild(blk); }
+        below.style.display = on ? "none" : "";
+        blk.style.flex = on ? "0 1 auto" : "";
+        blk.style.minWidth = on ? "0" : "";
+        blk.style.marginRight = on ? "auto" : "";
+        link.style.flexGrow = on ? "0" : "";
+        bn.style.display = tl.style.display = on ? "block" : "";
+        bn.style.whiteSpace = tl.style.whiteSpace = on ? "nowrap" : "";
+        sep.style.display = on ? "none" : "";
       }
-      function rowOver() {
-        if (!row || !row.lastElementChild) return false;
-        var edge = row.getBoundingClientRect().right - parseFloat(getComputedStyle(row).paddingRight);
-        return row.lastElementChild.getBoundingClientRect().right > edge + 1;
+      function hit(a, b) {
+        return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1
+          && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
       }
-      var maxLines = 2;
-      function bad() {
-        return nm.scrollWidth > nm.clientWidth + 1 || lines() > maxLines
-          || rowOver() || navOver();
-      }
-      function shrink(minFs, minW) {
-        var fs = parseFloat(getComputedStyle(nm).fontSize), w = img ? img.offsetWidth : 0;
-        while (bad() && fs > Math.max(minFs, 12)) { fs -= 0.5; nm.style.fontSize = fs + "px"; }
-        while (bad() && img && w > Math.max(minW, 40)) { w -= 4; img.style.maxWidth = w + "px"; }
-        while (bad() && fs > minFs) { fs -= 0.5; nm.style.fontSize = fs + "px"; }
-        while (bad() && img && w > minW) { w -= 4; img.style.maxWidth = w + "px"; }
-        return !bad();
-      }
-      function fold(on) {
-        if (!dnav || !tog || !mnav) return false;
-        dnav.style.display = on ? "none" : "";
-        tog.classList.toggle("lg:hidden", !on);
-        mnav.classList.toggle("lg:hidden", !on);
-        if (!on) { mnav.classList.add("hidden"); tog.setAttribute("aria-expanded", "false"); }
-        return true;
-      }
-      function tryNames() {
-        for (var i = 0; i < names.length; i++) {
-          nm.textContent = names[i]; nm.style.fontSize = ""; if (img) img.style.maxWidth = "";
-          if (shrink(11, 40)) return true;
+      function besideFits() {
+        if (row.scrollWidth > row.clientWidth + 1 || blk.scrollWidth > blk.clientWidth + 1) return false;
+        var br = blk.getBoundingClientRect(), rr = row.getBoundingClientRect();
+        if (br.top < rr.top - 1 || br.bottom > rr.bottom + 1) return false;
+        var im = link.querySelector("img");
+        if (im && im.getBoundingClientRect().right > link.getBoundingClientRect().right + 1) return false;
+        var its = row.querySelectorAll("a, button, img");
+        for (var i = 0; i < its.length; i++) {
+          var it = its[i];
+          if (it === blk || blk.contains(it) || it.contains(blk) || !it.offsetWidth) continue;
+          var r = it.getBoundingClientRect();
+          if (hit(br, r) || r.right > rr.right + 1) return false;
         }
-        return false;
+        return true;
       }
       function fit() {
         if (window.innerWidth === lastW) return;
         lastW = window.innerWidth;
-        maxLines = 2;
-        fold(false);
-        if (tryNames()) return;
-        if (dnav && dnav.offsetWidth && fold(true) && tryNames()) return;
-        // a long name with no fair short form: a third line at a readable
-        // size beats a tiny one (the brand is never cut to fit)
-        maxLines = 3;
-        if (tryNames()) return;
-        shrink(10, 28);
+        blk.style.fontSize = "";
+        if (link && row) beside(false);
+        if (window.innerWidth >= 1024 && link && row && row.contains(link)) {
+          beside(true);
+          if (besideFits()) return;
+          beside(false);
+        }
+        var fs = parseFloat(getComputedStyle(blk).fontSize);
+        while (lines(blk) > 2 && fs > 11) { fs -= 0.5; blk.style.fontSize = fs + "px"; }
       }
       fit();
       addEventListener("resize", fit);

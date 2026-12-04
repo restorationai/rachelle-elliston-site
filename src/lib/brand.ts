@@ -16,7 +16,7 @@ export const brand = {
   // Brand name as text beside the header logo (Santino 2026-11-21): set
   // ONLY by the rename flow (header_name_rollout.py) from the Citations
   // Building stage on. false = logo only.
-  headerName: true,
+  headerName: false,
   domain: "desertvalleyrestoration.com",
   canonicalUrl: "https://desertvalleyrestoration.com",
   phone: "(702) 633-5033",
