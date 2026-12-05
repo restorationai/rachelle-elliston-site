@@ -24,7 +24,7 @@ const showHeaderName = Boolean(headerName && descriptor);
 
 <header class="bg-white text-dark-900 sticky top-0 z-50 border-b border-dark/10 shadow-md">
   <div class="container-wide flex items-center justify-between gap-2 sm:gap-6 lg:gap-4 xl:gap-6 h-20 max-sm:px-4">
-    <a href="/" class="flex items-center gap-2 sm:gap-3 no-underline text-dark-900 group min-w-0">
+    <a href="/" class="flex items-center gap-2 sm:gap-3 no-underline text-dark-900 group min-w-0 xl:flex-shrink-0">
       {brand.logoUrl && (
         <img src={brand.logoUrl} alt={`${brand.displayName} logo`} class="h-10 sm:h-14 md:h-16 max-h-full w-auto max-w-[22vw] sm:max-w-none object-contain object-left group-hover:scale-105 transition-transform flex-shrink-0" width="64" height="64" loading="eager" />
       )}
@@ -61,7 +61,7 @@ const showHeaderName = Boolean(headerName && descriptor);
   </div>
 
   {showHeaderName && (
-    <div data-rankai="name-row" class="container-wide max-sm:px-4 pb-2">
+    <div data-rankai="name-row" class="hidden lg:block container-wide max-sm:px-4 pb-2">
       <a href="/" data-rankai="name-block" class="block no-underline text-current leading-snug text-[15px] sm:text-base font-normal normal-case tracking-normal">
         <span data-rankai="brand-name" class="font-black">{headerName}</span><span data-rankai="name-sep"> - </span><span data-rankai="name-descriptor" class="font-semibold opacity-80 text-[0.875em]">{descriptor}</span>
       </a>
