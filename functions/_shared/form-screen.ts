@@ -5,7 +5,7 @@
 // stores the row first, then asks the Rank AI API (POST /forms/screen, the
 // same classifier and verdict store as leads.py's sweep) whether it is a
 // customer. Only a clear "not" holds back the client email, client text,
-// customer auto-reply and prospect text. A timeout, an error, a garbled
+// customer auto-reply and prospect text (6s cap, off the visitor's clock). A timeout, an error, a garbled
 // answer or a missing row id all mean "alert exactly as before": a real lead
 // is never dropped.
 //
@@ -15,7 +15,7 @@
 // no onRequest* handler.
 
 export const SCREEN_URL = "https://rank-ai-api-production.up.railway.app/forms/screen";
-export const SCREEN_TIMEOUT_MS = 2500;
+export const SCREEN_TIMEOUT_MS = 6000;   // runs in waitUntil: the visitor never waits on it
 
 export type ScreenVerdict = "lead" | "not" | "error";
 
