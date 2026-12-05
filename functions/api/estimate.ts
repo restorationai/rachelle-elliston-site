@@ -419,6 +419,41 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const alertOn = await websiteLeadAlertOn(env);
   const toEmail = await resolveRecipient(env).catch(() => (brand.email || "").trim());
 
+  // TEST MODE (Marketing 12-05, same contract as the RT Olson Meta LP 11-29):
+  // a request carrying the header x-rankai-test: 1 is parsed, its recipient
+  // and alert switch are resolved, and the row is stored with notify_status
+  // like a real lead, but no email, text, auto-reply or CRM contact goes out
+  // (every channel "skipped:test", notify_status.test = true, which the
+  // Conversions API sync and reporting skip). The stored row is returned so
+  // the tester can delete it. Browsers never send this header from the form.
+  if (request.headers.get("x-rankai-test") === "1") {
+    let row: unknown = null;
+    if (env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY) {
+      const r = await fetch(`${env.SUPABASE_URL}/rest/v1/marketing_form_submissions`, {
+        method: "POST",
+        headers: {
+          apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+          Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+          "Content-Type": "application/json", Prefer: "return=representation",
+        },
+        body: JSON.stringify({
+          company_id: env.COMPANY_ID || null,
+          name: lead.name, phone: lead.phone, city: lead.city,
+          email: lead.email || null, description: lead.description || null,
+          lead_source: lead.lead_source, attribution: lead.attribution || null,
+          notify_status: { test: true, alert_on: alertOn,
+                           email: { status: "skipped:test", to: toEmail },
+                           sms: { status: "skipped:test" },
+                           prospect_sms: { status: "skipped:test",
+                                           consent: lead.sms_consent === "yes" },
+                           auto_reply: { status: "skipped:test" } },
+        }),
+      }).catch(() => null);
+      row = r && r.ok ? ((await r.json()) as unknown[])[0] : `error:${r ? r.status : "fetch"}`;
+    }
+    return json({ ok: true, test: true, row });
+  }
+
   const [email, sms, db, prospectSms, autoReply] = await Promise.all([
     alertOn ? sendEmail(env, lead, toEmail).catch((e) => `error:${String(e).slice(0, 200)}`)
       : Promise.resolve("skipped:alert-off"),
