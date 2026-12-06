@@ -14,12 +14,28 @@ const _tailRe = /\s+[-\u2013\u2014|]\s+|[-\u2013\u2014](?=\s*24\s*\/\s*7)/;
 const _long = (v: string) => (_tailRe.test(v) ? v : "");
 const _office = (Astro.locals as { servingOffice?: { display_name?: string } }).servingOffice;
 const _officeName = Astro.url.pathname.startsWith("/locations/") ? _sp(_office?.display_name) : "";
+// ONE BUSINESS NAME (Santino 2026-12-06, scripts/site_name_match.py): a renaming
+// site (brand.headerName) shows brand.googleName; a plain full name splits after
+// the brand words it shares with displayName (line 1), the rest on line 2.
+const _words = (v: string) => v.split(" ").filter(Boolean);
+const _plainSplit = (v: string): string[] => {
+  const a = _words(v);
+  const b = _words(_sp(brand.displayName).replace(/[\s,]+(?:inc|llc|l\.l\.c|corp|corporation|co|ltd|pllc)\.?$/i, ""));
+  let k = 0;
+  while (k < a.length && k < b.length && a[k].toLowerCase() === b[k].toLowerCase()) k++;
+  return k > 0 && k < a.length ? [a.slice(0, k).join(" "), a.slice(k).join(" ")] : [];
+};
+const _gn = Boolean((brand as { headerName?: boolean }).headerName)
+  ? _sp((brand as { googleName?: string }).googleName) : "";
 const fullName = _officeName
   ? _long(_officeName)
-  : _long(_sp((brand as { dbaName?: string }).dbaName)) || _long(_sp((brand as { profileName?: string }).profileName));
-const [_nameHead, ..._nameTail] = fullName.split(_tailRe);
+  : (_gn && (_long(_gn) || (_plainSplit(_gn).length ? _gn : "")))
+    || _long(_sp((brand as { dbaName?: string }).dbaName)) || _long(_sp((brand as { profileName?: string }).profileName));
+const _dashed = _tailRe.test(fullName);
+const [_nameHead, ..._nameTail] = _dashed ? fullName.split(_tailRe) : _plainSplit(fullName);
 const headerName = _sp(_nameHead);
 const descriptor = _sp(_nameTail.join(" - "));
+const nameSep = _dashed ? " - " : " ";
 const showHeaderName = Boolean(headerName && descriptor);
 ---
 
@@ -64,7 +80,7 @@ const showHeaderName = Boolean(headerName && descriptor);
   {showHeaderName && (
     <div data-rankai="name-row" class="hidden lg:block container-wide max-sm:px-4 pb-2">
       <a href="/" data-rankai="name-block" class="block no-underline text-current leading-snug text-[15px] sm:text-base font-normal normal-case tracking-normal">
-        <span data-rankai="brand-name" class="font-black">{headerName}</span><span data-rankai="name-sep"> - </span><span data-rankai="name-descriptor" class="font-semibold opacity-80 text-[0.875em]">{descriptor}</span>
+        <span data-rankai="brand-name" class="font-black">{headerName}</span><span data-rankai="name-sep">{nameSep}</span><span data-rankai="name-descriptor" class="font-semibold opacity-80 text-[0.875em]">{descriptor}</span>
       </a>
     </div>
   )}

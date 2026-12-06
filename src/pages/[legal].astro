@@ -1,5 +1,6 @@
 ---
 import { brand } from "~/lib/brand";
+import { googleName } from "~/lib/siteName";
 import { getCollection } from "astro:content";
 import BaseLayout from "~/layouts/BaseLayout.astro";
 
@@ -11,6 +12,8 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await entry.render();
 const data = entry.data;
+// the business name Google shows (site_name_match, Santino 2026-12-06)
+const _nameKey = (v: unknown) => String(v ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
 ---
 
 <BaseLayout
@@ -25,7 +28,7 @@ const data = entry.data;
       <div class="eyebrow">Legal</div>
       <h1 class="mb-12">{data.h1}</h1>
       {(brand.dbaName || brand.legalName) && (
-        <p data-rankai="legal-entity" class="mb-8 font-semibold">This website is operated by {brand.legalName || brand.dbaName}{brand.dbaName && brand.legalName && brand.dbaName !== brand.legalName ? `, doing business as ${brand.dbaName}` : ""}.</p>
+        <p data-rankai="legal-entity" class="mb-8 font-semibold">This website is operated by {brand.legalName || brand.dbaName}{brand.dbaName && brand.legalName && brand.dbaName !== brand.legalName ? `, doing business as ${brand.dbaName}` : ""}{googleName && ![brand.legalName, brand.dbaName].some((n) => _nameKey(n) === _nameKey(googleName)) ? `, under the name ${googleName}` : ""}.</p>
       )}
       <div class="prose-body">
         <Content />
