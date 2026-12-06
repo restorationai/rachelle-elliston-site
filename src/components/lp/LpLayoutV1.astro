@@ -8,6 +8,7 @@
  */
 import "~/styles/global.css";
 import { brand } from "~/lib/brand";
+import { googleNameOr } from "~/lib/siteName";
 import Analytics from "~/components/Analytics.astro";
 import DniSwap from "~/components/DniSwap.astro";
 import { Phone, MapPin, ChevronDown, Star, ShieldCheck, Clock, FileText, Users, Wrench, Award, BadgeCheck, Headphones, Smile } from "@lucide/astro";
@@ -151,7 +152,7 @@ const displayPhoneRaw = (brand as any).adsTrackingPhoneRaw ?? brand.phoneRaw;
       <div class="container-wide flex items-center justify-between">
         <a href="/" aria-label={brand.displayName} class="no-underline">
           {brand.logoUrl
-            ? <img src={brand.logoUrl} alt={brand.displayName} class="h-8 w-auto" loading="eager" />
+            ? <img src={brand.logoUrl} alt={googleNameOr(brand.displayName)} class="h-8 w-auto" loading="eager" />
             : <span class="font-black text-base text-white">{brand.shortName ?? brand.displayName}</span>
           }
         </a>

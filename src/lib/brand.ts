@@ -13,6 +13,11 @@ export const brand = {
   // declares it as the business name, so Google/BrightLocal find the new
   // name corroborated on the site before and during the GBP rename.
   dbaName: "Desert Valley Restoration",
+  // THE BUSINESS NAME every name block prints (Santino 2026-12-06,
+  // scripts/site_name_match.py): Google's public name for the main profile,
+  // or the full new name once the rename switched the site. Read through
+  // src/lib/siteName.ts googleNameOr(). Empty = each block's older field.
+  googleName: "Desert Valley Restoration",
   // Brand name as text beside the header logo (Santino 2026-11-21): set
   // ONLY by the rename flow (header_name_rollout.py) from the Citations
   // Building stage on. false = logo only.

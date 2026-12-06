@@ -1,5 +1,6 @@
 ---
 import { brand } from "~/lib/brand";
+import { googleNameOr } from "~/lib/siteName";
 
 type Props = {
   city: string;
@@ -50,7 +51,7 @@ const hoursText = clean(brand.hours);
     <div class="grid md:grid-cols-2 gap-6 items-stretch">
       <!-- NAP / Call card — turns the ranking into a phone call -->
       <div class="bg-white rounded-xl p-6 md:p-8 shadow-2xl flex flex-col">
-        <div class="text-slate-900 font-black text-xl md:text-2xl leading-tight">{brand.displayName}</div>
+        <div class="text-slate-900 font-black text-xl md:text-2xl leading-tight" data-rankai="nap-name">{googleNameOr(brand.displayName)}</div>
         <div class="text-slate-500 text-sm mt-1">{servingLine}</div>
 
         {hasRating && (
@@ -93,7 +94,7 @@ const hoursText = clean(brand.hours);
           allowfullscreen
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
-          title={`${brand.displayName}: serving ${city}, ${state}`}
+          title={`${googleNameOr(brand.displayName)}: serving ${city}, ${state}`}
         ></iframe>
       </div>
     </div>

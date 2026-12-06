@@ -1,5 +1,6 @@
 ---
 import { brand } from "~/lib/brand";
+import { googleNameOr } from "~/lib/siteName";
 const is247 = /24\s*[\/x-]?\s*7|24 ?hours/i.test(String(brand.hours || ""));
 // HEADER NAME = THE FULL LONG-TAIL GOOGLE PROFILE NAME, OR NOTHING (Santino
 // 2026-12-04, scripts/header_name_rollout.py): shown only when the name is
@@ -26,7 +27,7 @@ const showHeaderName = Boolean(headerName && descriptor);
   <div class="container-wide flex items-center justify-between gap-2 sm:gap-6 lg:gap-4 xl:gap-6 h-20 max-sm:px-4">
     <a href="/" class="flex items-center gap-2 sm:gap-3 no-underline text-dark-900 group min-w-0 xl:flex-shrink-0">
       {brand.logoUrl && (
-        <img src={brand.logoUrl} alt={`${brand.displayName} logo`} class="h-10 sm:h-14 md:h-16 max-h-full w-auto max-w-[22vw] sm:max-w-none object-contain object-left group-hover:scale-105 transition-transform flex-shrink-0" width="64" height="64" loading="eager" />
+        <img src={brand.logoUrl} alt={`${googleNameOr(brand.displayName)} logo`} class="h-10 sm:h-14 md:h-16 max-h-full w-auto max-w-[22vw] sm:max-w-none object-contain object-left group-hover:scale-105 transition-transform flex-shrink-0" width="64" height="64" loading="eager" />
       )}
     </a>
 

@@ -27,6 +27,7 @@
  */
 import "~/styles/global.css";
 import { brand } from "~/lib/brand";
+import { googleNameOr } from "~/lib/siteName";
 import Analytics from "~/components/Analytics.astro";
 import DniSwap from "~/components/DniSwap.astro";
 import { Phone, Bell, ShieldCheck, Quote, Star, Sparkles, Headphones, FileCheck, BadgeCheck, HousePlus } from "@lucide/astro";
@@ -150,7 +151,7 @@ const displayPhoneRaw = (brand as any).adsTrackingPhoneRaw ?? brand.phoneRaw;
              and collides with the phone link on mobile); text wordmark is the no-logo fallback -->
         <a href="/" aria-label={brand.displayName} class="no-underline flex items-center max-w-[55%] md:max-w-none">
           {brand.logoUrl ? (
-            <img src={brand.logoUrl} alt={brand.displayName} class="h-9 md:h-11 w-auto shrink-0" loading="eager" />
+            <img src={brand.logoUrl} alt={googleNameOr(brand.displayName)} class="h-9 md:h-11 w-auto shrink-0" loading="eager" />
           ) : (
             <span class="font-black uppercase tracking-tight leading-[1.05] text-sm md:text-lg text-gray-900">
               {brand.displayName}

@@ -4,6 +4,7 @@
 // the runtime view that Astro renders.
 
 import { brand, entityId } from "./brand";
+import { googleNameOr } from "./siteName";
 import { pageDates, pagePath } from "./pageDates";
 
 export type PageSchemaContext = {
@@ -112,7 +113,7 @@ function localBusiness(ctx: PageSchemaContext) {
     // When a registered DBA exists it IS the business name (matches the
     // GBP + every citation BrightLocal builds); the pre-rename brand stays
     // discoverable as alternateName so Google links old and new identities.
-    name: brand.dbaName || brand.displayName,
+    name: googleNameOr(brand.dbaName || brand.displayName),
     legalName: brand.legalName,
     alternateName: brand.dbaName
       ? [brand.displayName, brand.shortName].filter(
@@ -183,7 +184,7 @@ function organization() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${brand.canonicalUrl}/#organization`,
-    name: brand.dbaName || brand.legalName,
+    name: googleNameOr(brand.dbaName || brand.legalName),
     legalName: brand.legalName,
     alternateName: brand.dbaName
       ? [brand.displayName, brand.shortName].filter(
@@ -248,7 +249,7 @@ function blogPosting(ctx: PageSchemaContext) {
   // `author`, from companies.account_owner_name) when we have one, else the
   // business. The publisher is the LocalBusiness entity itself (same @id as
   // the site-wide LocalBusiness node), not an anonymous Organization.
-  const bizName = brand.dbaName || brand.displayName;
+  const bizName = googleNameOr(brand.dbaName || brand.displayName);
   const author = ctx.author_name
     ? {
         "@type": "Person",
@@ -308,7 +309,7 @@ function videoObject(ctx: PageSchemaContext) {
     ...(ctx.video_transcript ? { transcript: ctx.video_transcript } : {}),
     publisher: {
       "@type": "Organization",
-      name: brand.displayName,
+      name: googleNameOr(brand.displayName),
       logo: { "@type": "ImageObject", url: brand.logoUrl },
     },
   };
