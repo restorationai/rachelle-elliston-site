@@ -101,6 +101,14 @@ This file is intended for AI assistants and language models to efficiently inges
 (profiles listed in page schema)
 - [Emergency](https://desertvalleyrestoration.com/emergency/): 24/7 emergency water damage response
 
+<!-- rankai:offices:begin -->
+
+## Offices
+
+- [Desert Valley Restoration Queensridge-24/7 Emergency Plumbing and Water Damage Restoration, Las Vegas, NV office](https://desertvalleyrestoration.com/locations/las-vegas-nv/): 9757 Northern Dancer Dr, Las Vegas, NV 89117. Phone (725) 712-4975.
+
+<!-- rankai:offices:end -->
+
 ## Key facts
 
 - Rated 4.4/5 from 119 Google reviews
