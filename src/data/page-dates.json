@@ -4,7 +4,7 @@
   "published": "2026-09-20"
  },
  "/about/": {
-  "modified": "2026-12-06",
+  "modified": "2026-12-07",
   "published": "2026-09-20"
  },
  "/accessibility/": {
@@ -192,12 +192,16 @@
   "published": "2026-09-20"
  },
  "/contact/": {
-  "modified": "2026-12-06",
+  "modified": "2026-12-07",
   "published": "2026-09-20"
  },
  "/emergency/": {
   "modified": "2026-12-06",
   "published": "2026-09-20"
+ },
+ "/locations/las-vegas-nv/": {
+  "modified": "2026-12-07",
+  "published": "2026-12-07"
  },
  "/privacy/": {
   "modified": "2026-12-06",
@@ -208,7 +212,7 @@
   "published": "2026-09-20"
  },
  "/service-areas/": {
-  "modified": "2026-12-06",
+  "modified": "2026-12-07",
   "published": "2026-09-20"
  },
  "/service-areas/blue-diamond-nv/": {
@@ -680,7 +684,7 @@
   "published": "2026-09-20"
  },
  "/services/": {
-  "modified": "2026-12-06",
+  "modified": "2026-12-07",
   "published": "2026-09-20"
  },
  "/services/basement-flooding-cleanup/": {
