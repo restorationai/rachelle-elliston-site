@@ -11,6 +11,7 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import { brand } from "~/lib/brand";
+import { googleNameOr } from "~/lib/siteName";
 
 export async function getStaticPaths() {
   const offices = await getCollection("offices");
@@ -77,11 +78,11 @@ const officeSchema = {
   // office_pages.py writes gbp_url (gbp_location_name set). branchOf = the brand.
   ...(o.gbp_url ? { hasMap: o.gbp_url } : {}),
   ...(o.gbp_url ? { sameAs: [o.gbp_url] } : {}),
-  branchOf: { "@type": "Organization", "@id": `${brand.canonicalUrl}/#organization`, name: brand.dbaName || brand.legalName || brand.displayName, url: brand.canonicalUrl },
+  branchOf: { "@type": "Organization", "@id": `${brand.canonicalUrl}/#organization`, name: googleNameOr(brand.dbaName || brand.legalName || brand.displayName), url: brand.canonicalUrl },
   parentOrganization: {
     "@type": "Organization",
     "@id": `${brand.canonicalUrl}/#organization`,
-    name: brand.dbaName || brand.legalName || brand.displayName,
+    name: googleNameOr(brand.dbaName || brand.legalName || brand.displayName),
     url: brand.canonicalUrl,
   },
 };
@@ -122,8 +123,8 @@ const officeSchema = {
     <div class="container-wide">
       <div class="grid md:grid-cols-2 gap-6 items-stretch">
         <div class="bg-white rounded-xl p-6 md:p-8 shadow-2xl flex flex-col">
-          <div class="text-slate-900 font-black text-xl md:text-2xl leading-tight">{o.display_name}</div>
-          <div class="text-slate-500 text-sm mt-1">{o.city}, {o.state} office of {brand.displayName}</div>
+          <div class="text-slate-900 font-black text-xl md:text-2xl leading-tight" data-rankai="office-card-name">{o.display_name}</div>
+          <div class="text-slate-500 text-sm mt-1" data-rankai="office-of">{o.city}, {o.state} office of {googleNameOr(brand.displayName)}</div>
           <div class="border-t border-slate-100 my-4"></div>
           <address class="not-italic space-y-2.5 text-sm text-slate-700">
             <div class="flex gap-2.5"><span aria-hidden="true">📍</span><span>{fullAddress}</span></div>
