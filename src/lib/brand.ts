@@ -90,15 +90,15 @@ export const brand = {
   credentialsLine: [{"text": "Licensed in NV (#0072652-B & B6)"}, {"text": "IICRC-certified technicians (AMRT, FSRT, WRT, ASD)"}, {"text": "IICRC Certified Firm"}, {"text": "OSHA Trained"}] as { text: string; url?: string }[],
   // GBP rating fields — synced from the live Google Business Profile by
   // scripts/sync_brand_reviews.py; never hand-edited (real ratings only).
-  gbpRatingValue: "4.4",
-  gbpReviewCount: "119",
+  gbpRatingValue: "4.5",
+  gbpReviewCount: "130",
   gbpReviews: [
+    { author: "John", rating: 5, text: "Desert Valley Restoration did a great job, even though not completed because of another flood that wiped away all of the progress that was being made.......I would definitely use them again - but that all depends on the Insurance Company....", when: "December 2026" },
+    { author: "Kathy", rating: 5, text: "Great service and knowledgeable staff!", when: "December 2026" },
+    { author: "Wallace", rating: 5, text: "Great experience. Very thoughtful and complete. Wally", when: "December 2026" },
+    { author: "Darryl", rating: 5, text: "After several adventures just getting a quote and a company willing to work with my insurance company, these guys came in and did an awesome job, they fit my time constraints, answered all questions and were helpful in getting my furniture stored. They are the best!!", when: "December 2026" },
+    { author: "Jessica", rating: 5, text: "We lost our kitchen to water damage and desert valley contractors did an amazing job at putting it and our lives back together!", when: "December 2026" },
     { author: "Brian", rating: 5, text: "Company does great work. Highly recommend", when: "December 2026" },
-    { author: "Joe", rating: 5, text: "Honest, reliable and quick to respond. Great communicators with no surprises . Highly recommended.", when: "November 2026" },
-    { author: "Uncle", rating: 5, text: "Only 1 small complaint. I borrowed a plug from the office to put over the sewer line. You said you would drop it by when in the neighborhood. I am still waiting.", when: "November 2026" },
-    { author: "Carolyn", rating: 5, text: "They were very professional and the work was finished in a timely manner. They were always willing to answer your questions and they were easy to contact.", when: "November 2026" },
-    { author: "Kathleen", rating: 4, text: "They showed up on time and they were very professional.", when: "November 2026" },
-    { author: "Kevin", rating: 5, text: "I retained Desert Valley Contracting to repair and remodel our newly purchased property in LV. We live out of state and the project manager, Rudy, kept me updated all along. He also shared photos of the work in progress and addressed anything that we needed. It was great working with them on this…", when: "November 2026" },
   ] as { author: string; rating: number; text: string; when: string }[],
   tagline: "24/7 restoration services in North Las Vegas, NV.",
   ctaLabel: "24/7 Emergency Line",
