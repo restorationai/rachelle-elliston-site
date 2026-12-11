@@ -30,7 +30,7 @@ Here's how five companies serving the North Las Vegas area compare, based on the
 
 | Company | Google Rating | Reviews | 24/7 Emergency | IICRC Certified |
 |---|---|---|---|---|
-| Desert Valley Restoration | 4.5 | 130 | Yes | Yes (Certified Firm, AMRT) |
+| Desert Valley Restoration | 4.4 | 135 | Yes | Yes (Certified Firm, AMRT) |
 | Mold Doctor Las Vegas NV | 4.9 | 17 | Not listed | Not listed |
 | Elevate Restore | 4.9 | 196 | Not listed | Not listed |
 | Mold Eliminators Removal and Inspection of Las Vegas | 4.6 | 40 | Not listed | Not listed |

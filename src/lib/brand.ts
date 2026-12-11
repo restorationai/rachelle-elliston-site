@@ -90,15 +90,15 @@ export const brand = {
   credentialsLine: [{"text": "Licensed in NV (#0072652-B & B6)"}, {"text": "IICRC-certified technicians (AMRT, FSRT, WRT, ASD)"}, {"text": "IICRC Certified Firm"}, {"text": "OSHA Trained"}] as { text: string; url?: string }[],
   // GBP rating fields — synced from the live Google Business Profile by
   // scripts/sync_brand_reviews.py; never hand-edited (real ratings only).
-  gbpRatingValue: "4.5",
-  gbpReviewCount: "130",
+  gbpRatingValue: "4.4",
+  gbpReviewCount: "135",
   gbpReviews: [
+    { author: "Arthur", rating: 5, text: "Had water damage and they made my house as good as new!!!", when: "December 2026" },
+    { author: "Elmer", rating: 5, text: "Working with the guys that have done the deconstruction of the areas that needed To be fixed later, they did a good job and we’re very accommodating. They cleaned up their work areas and asked if we needed any other help but no at this point we just aren’t stand still until the roof is fixed then…", when: "December 2026" },
+    { author: "Vicki", rating: 5, text: "Manny and his dad are fantastic", when: "December 2026" },
     { author: "John", rating: 5, text: "Desert Valley Restoration did a great job, even though not completed because of another flood that wiped away all of the progress that was being made.......I would definitely use them again - but that all depends on the Insurance Company....", when: "December 2026" },
     { author: "Kathy", rating: 5, text: "Great service and knowledgeable staff!", when: "December 2026" },
     { author: "Wallace", rating: 5, text: "Great experience. Very thoughtful and complete. Wally", when: "December 2026" },
-    { author: "Darryl", rating: 5, text: "After several adventures just getting a quote and a company willing to work with my insurance company, these guys came in and did an awesome job, they fit my time constraints, answered all questions and were helpful in getting my furniture stored. They are the best!!", when: "December 2026" },
-    { author: "Jessica", rating: 5, text: "We lost our kitchen to water damage and desert valley contractors did an amazing job at putting it and our lives back together!", when: "December 2026" },
-    { author: "Brian", rating: 5, text: "Company does great work. Highly recommend", when: "December 2026" },
   ] as { author: string; rating: number; text: string; when: string }[],
   tagline: "24/7 restoration services in North Las Vegas, NV.",
   ctaLabel: "24/7 Emergency Line",
