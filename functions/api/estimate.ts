@@ -28,7 +28,7 @@
 // Brand identity (client email, phone, domain) is imported from the site's own
 // brand.ts so this file is identical across client sites.
 import { brand } from "../../src/lib/brand";
-import { isMetaLpLead, screenSubmission, stampNotifyStatus, storeSubmission } from "../_shared/form-screen";
+import { isMetaLpLead, isPaidLpLead, screenSubmission, stampNotifyStatus, storeSubmission } from "../_shared/form-screen";
 
 type Env = {
   SENDGRID_API_KEY?: string;
@@ -455,6 +455,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
         await stampNotifyStatus(env, rowId, {
           test: true, screen, alert_on: alertOn,
           meta_lp: isMetaLpLead(lead.attribution),
+          paid_lp: isPaidLpLead(lead.attribution, new URL(request.url).hostname),
           email: { status: "skipped:test", to: toEmail },
           sms: { status: "skipped:test" },
           prospect_sms: { status: "skipped:test", consent: lead.sms_consent === "yes" },
@@ -488,6 +489,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
       auto_reply: { status: autoReply },
     };
     if (isMetaLpLead(lead.attribution)) ns.meta_lp = true;
+    if (isPaidLpLead(lead.attribution, new URL(request.url).hostname)) ns.paid_lp = true;
     if (rowId) {
       await stampNotifyStatus(env, rowId, ns);
     } else if (env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY) {

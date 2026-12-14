@@ -70,10 +70,45 @@ export async function screenSubmission(id: string | null, fetchImpl: typeof fetc
   }
 }
 
-// Meta landing-page leads (paid clicks) follow the same fail-open rule; the
-// flag is recorded so a held-back Meta lead is easy to find.
+// RECORDED FLAGS ONLY (Meta Ads 12-14, flagged by PPC): notify_status.meta_lp
+// and notify_status.paid_lp change no send. Every lead, Meta, Google or
+// organic, follows the one fail-open rule above (only a clear "not" holds
+// back the alerts); the flags just make a held-back paid lead easy to find.
+
+// "k=v | k=v" -> {k: v}, exactly scripts/meta_capi.py parse_attribution.
+export function parseAttribution(s: string | null | undefined): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const part of String(s || "").split(" | ")) {
+    const i = part.indexOf("=");
+    if (i < 0) continue;
+    const k = part.slice(0, i).trim(), v = part.slice(i + 1).trim();
+    if (k && v) out[k] = v;
+  }
+  return out;
+}
+
+const META_MATCH_KEYS = ["meta_event_id", "fbc", "fbclid"];
+const META_SOURCES = ["facebook", "fb", "meta", "instagram", "ig"];
+
+// A lead from a Meta ad: the same rule as scripts/meta_capi.py is_meta (the
+// pixel event id, a Meta click id / _fbc cookie, or a Meta utm_source). A
+// gclid / msclkid / Google utm_source alone is NOT Meta, even on an /lp/ page;
+// a deal host's "/" landing IS Meta when it carries a marker.
 export function isMetaLpLead(attribution: string): boolean {
-  return /(?:^|\|\s*)landing=[^|]*\/lp\//.test(attribution || "") || /meta_event_id=/.test(attribution || "");
+  const a = parseAttribution(attribution);
+  return META_MATCH_KEYS.some((k) => !!a[k]) || META_SOURCES.includes(String(a.utm_source || "").toLowerCase());
+}
+
+// A paid landing page, any channel: an /lp/ landing (Google Ads or Meta) or
+// any page served on a deal host (deal.<domain>, the Meta pages' host, whose
+// landing is "/"). host = the hostname the form posted to.
+export function isPaidLpLead(attribution: string, host?: string | null): boolean {
+  if (/^deal\./i.test(String(host || "").trim())) return true;
+  let path = parseAttribution(attribution).landing || "";
+  if (/^https?:\/\//i.test(path)) {
+    try { path = new URL(path).pathname; } catch { return false; }
+  }
+  return path.startsWith("/lp/");
 }
 
 // Merge our notify_status keys into the row's (keeps keys another writer,
