@@ -7,6 +7,9 @@
   "biohazard-cleanup": [
     "Biohazard & Trauma Cleanup"
   ],
+  "burst-pipe-repair": [
+    "Burst Pipe Plumber"
+  ],
   "ceiling-water-damage-repair": [
     "Roof Leak Water Damage"
   ],
@@ -15,6 +18,8 @@
     "Commercial Projects"
   ],
   "emergency-plumbing": [
+    "Emergency Plumber",
+    "Emergency Plumbing Repair",
     "Repair Water Fixtures"
   ],
   "emergency-water-removal": [
@@ -160,5 +165,8 @@
     "Wet Carpet Drying",
     "Wet Drywall Repair",
     "Wood Floor Water Damage Repair"
+  ],
+  "water-heater-flood-cleanup": [
+    "Appliance Leak Cleanup"
   ]
 }
