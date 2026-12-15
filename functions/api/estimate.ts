@@ -122,7 +122,7 @@ async function sendEmail(env: Env, lead: Record<string, string>, toEmail: string
   const payload: Record<string, unknown> = {
     personalizations: [{ to: toEmail.split(",").map((e) => ({ email: e.trim() })) }],
     from: { email: FROM_EMAIL, name: `${brand.displayName} Website` },
-    subject: `New Free Estimate request — ${lead.name}, ${lead.city}`,
+    subject: `New Free Estimate request from ${lead.name}, ${lead.city}`,
     content: [{ type: "text/plain", value: lines }],
   };
   if (lead.email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email)) {
@@ -193,7 +193,7 @@ async function sendLeadAutoReply(env: Env, lead: Record<string, string>): Promis
       personalizations: [{ to: [{ email: to }] }],
       from: { email: FROM_EMAIL, name: brand.displayName },
       reply_to: { email: (brand.email || FROM_EMAIL), name: brand.displayName },
-      subject: `We got your request — ${brand.displayName}`,
+      subject: `We got your request, ${brand.displayName}`,
       content: [{ type: "text/plain", value: lines }],
     }),
   });
@@ -291,7 +291,7 @@ async function sendSms(env: Env, lead: Record<string, string>): Promise<string> 
 
   const body =
     `New estimate request: ${lead.name} ${lead.phone} ${lead.city}` +
-    (lead.description ? ` — ${lead.description.slice(0, 80)}` : "");
+    (lead.description ? `. ${lead.description.slice(0, 80)}` : "");
 
   let sent = 0;
   let lastErr = "";
@@ -316,7 +316,7 @@ async function sendProspectSms(env: Env, lead: Record<string, string>): Promise<
   if ("skip" in sender) return sender.skip;
   const displayPhone = (brand.phone || brand.phoneRaw || "").trim();
   const body =
-    `${brand.shortName || brand.displayName}: got your request — ` +
+    `${brand.shortName || brand.displayName}: got your request, ` +
     `we're on it and will call you shortly.` +
     (displayPhone ? ` For emergencies call us now: ${displayPhone}.` : "") +
     ` Reply STOP to opt out.`;
@@ -334,7 +334,7 @@ async function insertContact(env: Env, lead: Record<string, string>): Promise<st
     pipeline_stage: "Inbound",
     role: "Other",
     tags: ["website", "free-estimate"],
-    notes: `${lead.description || "(no description)"} — via ${brand.domain} free estimate form` +
+    notes: `${lead.description || "(no description)"}. Via ${brand.domain} free estimate form` +
       ` [source: ${lead.lead_source}${lead.attribution ? `; ${lead.attribution}` : ""}]`,
   };
   if (lead.email) row.email = lead.email;
