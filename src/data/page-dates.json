@@ -211,6 +211,14 @@
   "modified": "2026-12-06",
   "published": "2026-09-20"
  },
+ "/locations/henderson-nv/": {
+  "modified": "2026-12-15",
+  "published": "2026-12-15"
+ },
+ "/locations/las-vegas-nv-kyle-canyon-las-vegas/": {
+  "modified": "2026-12-15",
+  "published": "2026-12-15"
+ },
  "/locations/las-vegas-nv/": {
   "modified": "2026-12-07",
   "published": "2026-12-07"
@@ -229,6 +237,10 @@
  },
  "/service-areas/blue-diamond-nv/": {
   "modified": "2026-12-06",
+  "published": "2026-09-20"
+ },
+ "/service-areas/blue-diamond-nv/general-contracting/": {
+  "modified": "2026-12-15",
   "published": "2026-09-20"
  },
  "/service-areas/blue-diamond-nv/water-damage-restoration/": {
@@ -319,6 +331,10 @@
   "modified": "2026-12-06",
   "published": "2026-10-03"
  },
+ "/service-areas/goodsprings-nv/general-contracting/": {
+  "modified": "2026-12-15",
+  "published": "2026-12-15"
+ },
  "/service-areas/goodsprings-nv/water-damage-restoration/": {
   "modified": "2026-12-06",
   "published": "2026-10-03"
@@ -355,6 +371,10 @@
   "modified": "2026-12-06",
   "published": "2026-09-20"
  },
+ "/service-areas/henderson-nv/smoke-damage-restoration/": {
+  "modified": "2026-12-15",
+  "published": "2026-09-28"
+ },
  "/service-areas/henderson-nv/storm-damage-restoration/": {
   "modified": "2026-12-06",
   "published": "2026-09-20"
@@ -365,6 +385,10 @@
  },
  "/service-areas/indian-springs-nv/": {
   "modified": "2026-12-06",
+  "published": "2026-09-22"
+ },
+ "/service-areas/indian-springs-nv/general-contracting/": {
+  "modified": "2026-12-15",
   "published": "2026-09-22"
  },
  "/service-areas/indian-springs-nv/water-damage-restoration/": {
@@ -407,6 +431,10 @@
   "modified": "2026-12-06",
   "published": "2026-09-20"
  },
+ "/service-areas/las-vegas-nv/smoke-damage-restoration/": {
+  "modified": "2026-12-15",
+  "published": "2026-09-28"
+ },
  "/service-areas/las-vegas-nv/storm-damage-restoration/": {
   "modified": "2026-12-06",
   "published": "2026-09-20"
@@ -419,12 +447,20 @@
   "modified": "2026-12-06",
   "published": "2026-09-22"
  },
+ "/service-areas/moapa-town-nv/general-contracting/": {
+  "modified": "2026-12-15",
+  "published": "2026-09-22"
+ },
  "/service-areas/moapa-town-nv/water-damage-restoration/": {
   "modified": "2026-12-06",
   "published": "2026-09-22"
  },
  "/service-areas/moapa-valley-nv/": {
   "modified": "2026-12-06",
+  "published": "2026-09-22"
+ },
+ "/service-areas/moapa-valley-nv/general-contracting/": {
+  "modified": "2026-12-15",
   "published": "2026-09-22"
  },
  "/service-areas/moapa-valley-nv/water-damage-restoration/": {
@@ -443,6 +479,14 @@
   "modified": "2026-12-06",
   "published": "2026-09-20"
  },
+ "/service-areas/mount-charleston-nv/general-contracting/": {
+  "modified": "2026-12-15",
+  "published": "2026-09-20"
+ },
+ "/service-areas/mount-charleston-nv/smoke-damage-restoration/": {
+  "modified": "2026-12-15",
+  "published": "2026-09-28"
+ },
  "/service-areas/mount-charleston-nv/storm-damage-restoration/": {
   "modified": "2026-12-06",
   "published": "2026-09-20"
@@ -455,12 +499,20 @@
   "modified": "2026-12-06",
   "published": "2026-10-02"
  },
+ "/service-areas/nellis-afb-nv/general-contracting/": {
+  "modified": "2026-12-15",
+  "published": "2026-12-15"
+ },
  "/service-areas/nellis-afb-nv/water-damage-restoration/": {
   "modified": "2026-12-06",
   "published": "2026-10-02"
  },
  "/service-areas/nelson-nv/": {
   "modified": "2026-12-06",
+  "published": "2026-09-21"
+ },
+ "/service-areas/nelson-nv/general-contracting/": {
+  "modified": "2026-12-15",
   "published": "2026-09-21"
  },
  "/service-areas/nelson-nv/water-damage-restoration/": {
@@ -473,6 +525,10 @@
  },
  "/service-areas/pahrump-nv/": {
   "modified": "2026-12-06",
+  "published": "2026-09-28"
+ },
+ "/service-areas/pahrump-nv/general-contracting/": {
+  "modified": "2026-12-15",
   "published": "2026-09-28"
  },
  "/service-areas/pahrump-nv/storm-damage-restoration/": {
@@ -527,12 +583,20 @@
   "modified": "2026-12-06",
   "published": "2026-09-21"
  },
+ "/service-areas/sandy-valley-nv/general-contracting/": {
+  "modified": "2026-12-15",
+  "published": "2026-09-21"
+ },
  "/service-areas/sandy-valley-nv/water-damage-restoration/": {
   "modified": "2026-12-06",
   "published": "2026-09-21"
  },
  "/service-areas/searchlight-nv/": {
   "modified": "2026-12-06",
+  "published": "2026-09-22"
+ },
+ "/service-areas/searchlight-nv/general-contracting/": {
+  "modified": "2026-12-15",
   "published": "2026-09-22"
  },
  "/service-areas/searchlight-nv/water-damage-restoration/": {
@@ -623,6 +687,10 @@
   "modified": "2026-12-06",
   "published": "2026-09-20"
  },
+ "/service-areas/summerlin-south-nv/general-contracting/": {
+  "modified": "2026-12-15",
+  "published": "2026-09-20"
+ },
  "/service-areas/summerlin-south-nv/water-damage-restoration/": {
   "modified": "2026-12-06",
   "published": "2026-09-20"
@@ -669,6 +737,10 @@
  },
  "/service-areas/whitney-nv/": {
   "modified": "2026-12-06",
+  "published": "2026-09-20"
+ },
+ "/service-areas/whitney-nv/general-contracting/": {
+  "modified": "2026-12-15",
   "published": "2026-09-20"
  },
  "/service-areas/whitney-nv/water-damage-restoration/": {
