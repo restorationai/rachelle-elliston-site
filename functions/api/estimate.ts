@@ -424,6 +424,12 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
   // Conversions API sync skip it). The row id is returned so the tester can
   // read the stamps and delete it. Browsers never send this header.
   const isTest = request.headers.get("x-rankai-test") === "1";
+  // LAUNCH TEST (Santino 12-15, standing default for every LP/site launch: scripts/launch_test_lead.py):
+  // the header x-rankai-launch-test: 1 sends the REAL office alert email + text (so a launch proves
+  // delivery end to end) and nothing else: no lead screen, no reply to the "lead" (it is us), no CRM
+  // contact. The row is stored as notify_status {test, launch_test} from the start, so lead counts,
+  // the leads sweep, "X left" claims and the Conversions API never count it. The row id comes back.
+  const isLaunchTest = !isTest && request.headers.get("x-rankai-launch-test") === "1";
 
   // EVERY submission is its own event row (Santino 2026-09-10), stored FIRST
   // (12-05) so the lead screen can key its verdict on the row id; the outcome
@@ -434,7 +440,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
     email: lead.email || null, description: lead.description || null,
     lead_source: lead.lead_source, attribution: lead.attribution || null,
   };
-  const rowId = await storeSubmission(env, isTest ? { ...row, notify_status: { test: true } } : row);
+  const rowId = await storeSubmission(env, isTest ? { ...row, notify_status: { test: true } }
+    : isLaunchTest ? { ...row, notify_status: { test: true, launch_test: true } } : row);
 
   // The screen + every send, stamped onto the row. Returns the old response
   // body so a lead we could NOT store still gets the old synchronous answer.
@@ -446,8 +453,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
     // test the screen clearly calls "not" alerts nobody. Timeout / error /
     // "lead" = alert exactly as before (never drop a real lead). Meta LP
     // leads follow the same rule: only a clear "not" holds them back.
-    const screen = await screenSubmission(rowId);
+    const screen = isLaunchTest ? "skipped:launch-test" : await screenSubmission(rowId);
     const held = screen === "not";
+    const LT = "skipped:launch-test";
     const HELD = "skipped:screen-not";
 
     if (isTest) {
@@ -472,10 +480,11 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
       held ? Promise.resolve(HELD)
         : alertOn ? sendSms(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`)
         : Promise.resolve("skipped:alert-off"),
-      insertContact(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`),
-      held ? Promise.resolve(HELD)
+      isLaunchTest ? Promise.resolve(LT)
+        : insertContact(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`),
+      held ? Promise.resolve(HELD) : isLaunchTest ? Promise.resolve(LT)
         : sendProspectSms(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`),
-      held ? Promise.resolve(HELD)
+      held ? Promise.resolve(HELD) : isLaunchTest ? Promise.resolve(LT)
         : sendLeadAutoReply(env, lead).catch((e) => `error:${String(e).slice(0, 200)}`),
     ]);
 
@@ -488,6 +497,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
       prospect_sms: { status: prospectSms, consent: lead.sms_consent === "yes" },
       auto_reply: { status: autoReply },
     };
+    if (isLaunchTest) { ns.test = true; ns.launch_test = true; ns.db = db; }
     if (isMetaLpLead(lead.attribution)) ns.meta_lp = true;
     if (isPaidLpLead(lead.attribution, new URL(request.url).hostname)) ns.paid_lp = true;
     if (rowId) {
@@ -522,7 +532,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
   // NOT store keeps the old synchronous path (its answer depends on the email).
   if (rowId && typeof waitUntil === "function") {
     waitUntil(deliver().catch(() => null));
-    return json(isTest ? { ok: true, test: true, queued: true, row: { id: rowId } } : { ok: true, queued: true });
+    return json(isTest ? { ok: true, test: true, queued: true, row: { id: rowId } }
+      : isLaunchTest ? { ok: true, launch_test: true, queued: true, row: { id: rowId } } : { ok: true, queued: true });
   }
   const res = await deliver();
   return json(res.body, res.ok ? 200 : 502);
