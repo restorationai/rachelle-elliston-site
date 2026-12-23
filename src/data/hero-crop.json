@@ -1,0 +1,23 @@
+{
+  "src": "/images/hero-bg.webp",
+  "phone": "/images/hero-bg-phone.webp",
+  "v": "20261221",
+  "hero_sha": "13c1a89b5b9b7e8baf19ba2ba2412fa5d1d54be89fb6b7b578a50438b38ee1cc",
+  "subject": "Desert Valley Restoration branded vans with crew",
+  "box": [
+    0.2037,
+    0.41,
+    0.854,
+    0.87
+  ],
+  "fits": false,
+  "whole": false,
+  "aspect": 1.35,
+  "rect": [
+    339,
+    0,
+    1376,
+    768
+  ],
+  "keep_top": 0.8
+}

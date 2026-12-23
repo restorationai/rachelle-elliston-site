@@ -1,0 +1,57 @@
+---
+// src/components/ui/ReadMore.astro
+// PHONE READ MORE (Santino 12-14, Phase 4): long homepage text between the
+// insurance banner and Our Services collapses behind "Read more" on phones.
+// The full text stays in the HTML (search engines and AI answers read it);
+// on phones it is only clipped until the button opens it. Desktop: the
+// wrapper is a plain block with no styles, so nothing moves (md:hidden
+// button, the clip lives in a max-width:767px media query only). Content
+// shorter than the clip shows no button.
+interface Props { max?: string }
+const { max = "26rem" } = Astro.props;
+---
+<div class="rm" data-rm style={`--rm-max:${max}`}>
+  <div class="rm-body"><slot /></div>
+  <button type="button" class="rm-btn md:hidden" aria-expanded="false" hidden>Read more</button>
+</div>
+<style is:global>
+  @media (max-width: 767px) {
+    .rm[data-rm-clip]:not(.rm-open) > .rm-body {
+      max-height: var(--rm-max);
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+      mask-image: linear-gradient(to bottom, #000 72%, transparent);
+    }
+  }
+  .rm-btn {
+    display: block; margin: 0.75rem auto 0; padding: 0.6rem 1.4rem;
+    border: 1px solid rgb(255 255 255 / 0.35); border-radius: 9999px;
+    background: transparent; color: inherit; font-weight: 700; font-size: 0.95rem;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .rm-btn[hidden] { display: none; }
+  @media (min-width: 768px) { .rm-btn { display: none !important; } }
+</style>
+<script is:inline>
+  (() => {
+    const setup = () => document.querySelectorAll("[data-rm]:not([data-rm-ready])").forEach((el) => {
+      el.setAttribute("data-rm-ready", "");
+      const body = el.querySelector(".rm-body");
+      const btn = el.querySelector(".rm-btn");
+      if (!body || !btn) return;
+      const max = parseFloat(getComputedStyle(el).getPropertyValue("--rm-max")) *
+        parseFloat(getComputedStyle(document.documentElement).fontSize || "16");
+      if (innerWidth >= 768 || body.scrollHeight <= max + 40) return;
+      el.setAttribute("data-rm-clip", "");
+      btn.hidden = false;
+      btn.addEventListener("click", () => {
+        const open = el.classList.toggle("rm-open");
+        btn.setAttribute("aria-expanded", String(open));
+        btn.textContent = open ? "Show less" : "Read more";
+        if (!open) el.scrollIntoView({ block: "start", behavior: "smooth" });
+      });
+    });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup);
+    else setup();
+  })();
+</script>

@@ -22,26 +22,60 @@ const bg = backgroundImage ? srcsetFor(backgroundImage) : {};
 // award's full name, once, under the calls to action. The strip below the
 // hero shows it short ("Voted Best of 2024").
 const topAward = awards()[0];
+// PHASE4-PHONE-LAYER (Santino 12-21: phone hero version A on every site, B a runner-up).
+// Patched into this site's own hero by scripts/phase4_rollout.py
+// (hero_phone_patch.py); every customization above and below is the site's.
+// With a phone crop of THIS hero on file (src/data/hero-crop.json,
+// hero_crop.py) the photo sits ABOVE the headline on phones and the call
+// button stays on the first screen; a right-column slot stacks below it.
+// Every class added is max-md: (or md:hidden): desktop is unchanged. No crop
+// = the hero exactly as before. src/data/hero-layout.json {"phone": "B"}
+// picks version B (the photo melting into a blurred copy behind the text).
+const p4CropFiles = import.meta.glob("../../data/hero-crop.json", { eager: true, import: "default" });
+const p4Crop = (Object.values(p4CropFiles)[0] ?? {}) as { src?: string; phone?: string; v?: string };
+const p4LayoutFiles = import.meta.glob("../../data/hero-layout.json", { eager: true, import: "default" });
+const p4Layout = (Object.values(p4LayoutFiles)[0] ?? {}) as { phone?: string };
+const p4Phone = backgroundImage && p4Crop.phone && p4Crop.src === String(backgroundImage).split("?")[0]
+  ? `${p4Crop.phone}${p4Crop.v ? `?v=${p4Crop.v}` : ""}`
+  : "";
+const p4V = p4Phone ? (String(p4Layout.phone || "A").trim().toUpperCase() === "B" ? "B" : "A") : "";
 ---
 
-<header class="relative overflow-hidden border-t border-dark/10 min-h-[60vh] md:min-h-[560px] md:h-[calc(100vh-188px)] flex items-center">
+<header class={p4Phone ? "relative overflow-hidden border-t border-dark/10 min-h-[60vh] md:min-h-[560px] md:h-[calc(100vh-188px)] flex items-center max-md:min-h-0 max-md:flex-col max-md:items-stretch max-md:bg-white" : "relative overflow-hidden border-t border-dark/10 min-h-[60vh] md:min-h-[560px] md:h-[calc(100vh-188px)] flex items-center"} data-hero-phone={p4Phone ? "crop" : undefined}>
   {backgroundImage ? (
-    <div class="absolute inset-0 z-0">
-      <img src={backgroundImage} srcset={bg.srcset} sizes={bg.srcset ? "100vw" : undefined} alt="Background" loading="eager" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-[center_25%]" />
-      <div class="absolute inset-0 bg-white/20"></div>
+    <>
+    {p4V === "B" && (
+      <div class="absolute inset-0 z-0 md:hidden overflow-hidden" aria-hidden="true" data-hero-backdrop>
+        <img src={p4Phone} alt="" class="absolute inset-x-0 top-0 w-full h-[78%] object-cover object-bottom scale-110 blur-xl" loading="eager" decoding="async" />
+        <div class="absolute inset-0 bg-gradient-to-b from-white/0 via-white/55 via-55% to-white to-90%"></div>
+      </div>
+    )}
+    <div class={p4Phone ? (p4V === "B" ? "absolute inset-0 z-0 max-md:relative max-md:w-full max-md:aspect-[27/20] max-md:max-h-[40vh] max-md:[mask-image:linear-gradient(to_bottom,#000_62%,transparent)]" : "absolute inset-0 z-0 max-md:relative max-md:w-full max-md:aspect-[27/20] max-md:max-h-[40vh]") : "absolute inset-0 z-0"} data-hero-media={p4Phone ? "" : undefined} data-hero-variant={p4Phone ? p4V : undefined}>
+      {p4Phone ? (
+        <picture class="block w-full h-full">
+          <source media="(max-width: 767px)" srcset={p4Phone} />
+          <img src={backgroundImage} srcset={bg.srcset} sizes={bg.srcset ? "100vw" : undefined} alt="Background" loading="eager" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-[center_25%]" />
+        </picture>
+      ) : (
+        <img src={backgroundImage} srcset={bg.srcset} sizes={bg.srcset ? "100vw" : undefined} alt="Background" loading="eager" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-[center_25%]" />
+      )}
+      <div class={p4V === "B" ? "absolute inset-0 bg-white/20 max-md:bg-white/10" : "absolute inset-0 bg-white/20"}></div>
+      {/* phones (A): the photo fades into the headline band below it */}
+      {p4V === "A" && <div class="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-b from-transparent to-white md:hidden"></div>}
     </div>
+    </>
   ) : (
     <div class="absolute inset-0 bg-white z-0"></div>
   )}
 
   {/* Left-to-right scrim: strong behind the text block, light over the branded van */}
-  <div class="absolute inset-0 bg-gradient-to-r from-white/85 via-white/45 to-white/10 z-0"></div>
+  <div class={p4Phone ? "absolute inset-0 bg-gradient-to-r from-white/85 via-white/45 to-white/10 z-0 max-md:hidden" : "absolute inset-0 bg-gradient-to-r from-white/85 via-white/45 to-white/10 z-0"}></div>
 
-  <div class="container-wide relative z-10 pt-10 pb-14 md:pt-12 md:pb-16 text-left lg:grid lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-12 lg:items-center">
-    <div class="max-w-2xl">
-      <h1 class="mb-6 drop-shadow-lg text-4xl md:text-5xl lg:text-6xl">{title}</h1>
-      {subtitle && <p class="text-xl md:text-2xl text-dark/90 mb-10 drop-shadow-md">{subtitle}</p>}
-      <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center flex-wrap">
+  <div class={p4Phone ? (p4V === "B" ? "container-wide relative z-10 pt-10 pb-14 md:pt-12 md:pb-16 text-left lg:grid lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-12 lg:items-center max-md:-mt-16 max-md:pt-0 max-md:text-center" : "container-wide relative z-10 pt-10 pb-14 md:pt-12 md:pb-16 text-left lg:grid lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-12 lg:items-center max-md:-mt-12 max-md:pt-0") : "container-wide relative z-10 pt-10 pb-14 md:pt-12 md:pb-16 text-left lg:grid lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-12 lg:items-center"}>
+    <div class={p4V === "B" ? "max-w-2xl max-md:flex max-md:flex-col max-md:items-center" : "max-w-2xl"}>
+      <h1 class={p4Phone ? "mb-6 drop-shadow-lg text-4xl md:text-5xl lg:text-6xl max-md:mb-3 max-md:text-[1.75rem] max-md:leading-[1.12]" : "mb-6 drop-shadow-lg text-4xl md:text-5xl lg:text-6xl"}>{title}</h1>
+      {subtitle && <p class={p4Phone ? "text-xl md:text-2xl text-dark/90 mb-10 drop-shadow-md max-md:text-base max-md:mb-4" : "text-xl md:text-2xl text-dark/90 mb-10 drop-shadow-md"}>{subtitle}</p>}
+      <div class={`flex flex-col sm:flex-row gap-4 items-start sm:items-center flex-wrap${p4V === "B" ? " max-md:items-center" : ""}`}>
         <a
           href={`tel:${brand.phoneRaw}`}
           class={`group inline-flex flex-col items-center justify-center rounded-xl shadow-[0_0_40px_theme(colors.primary.600/40%)] px-8 py-3 transition-transform hover:-translate-y-1 border-2 border-white ${isSensitive ? "bg-dark-700 hover:bg-dark-600" : "bg-primary-600 hover:bg-primary-700"}`}
@@ -68,7 +102,7 @@ const topAward = awards()[0];
         </p>
       )}
     </div>
-    <div class="mt-10 lg:mt-0 flex lg:justify-end">
+    <div class={p4Phone ? "mt-10 lg:mt-0 flex lg:justify-end max-md:mt-8 max-md:w-full" : "mt-10 lg:mt-0 flex lg:justify-end"}>
       <slot name="form" />
     </div>
   </div>
