@@ -2,7 +2,7 @@
 archetype: "office"
 title: "Las Vegas, NV Office | Desert Valley Restoration"
 h1: "Desert Valley Restoration Kyle Canyon-24/7 Emergency Plumbing and Water Damage Restoration"
-meta_description: "Desert Valley Restoration in Las Vegas, NV: 8485 Bellery Ave. Call (725) 262-3619, open 24/7 for water, fire, mold and storm damage."
+meta_description: "Desert Valley Restoration in Las Vegas, NV: 6605 Grand Montecito Pkwy Unit 100 Suite 100. Call (725) 262-3619, open 24/7 for water, fire, mold and storm damage."
 primary_keyword: "water damage restoration las vegas nv"
 secondary_keywords: ["restoration company las vegas nv", "desert valley restoration las vegas"]
 search_intent: "local_commercial"
@@ -12,10 +12,10 @@ office_id: "e56ae667-7302-4e5b-b1e5-9f09269c633f"
 office_slug: "las-vegas-nv-kyle-canyon-las-vegas"
 label: "Kyle Canyon (Las Vegas)"
 display_name: "Desert Valley Restoration Kyle Canyon-24/7 Emergency Plumbing and Water Damage Restoration"
-street: "8485 Bellery Ave"
+street: "6605 Grand Montecito Pkwy Unit 100 Suite 100"
 city: "Las Vegas"
 state: "NV"
-zip: "89143"
+zip: "89149"
 phone: "+17252623619"
 phone_display: "(725) 262-3619"
 lat: 36.305479
@@ -32,9 +32,9 @@ served_area_slugs: ["las-vegas-nv"]
 internal_links: []
 breadcrumb: [{"name": "Home", "url": "/"}, {"name": "Service Areas", "url": "/service-areas/"}, {"name": "Las Vegas, NV Office"}]
 faq: []
-generated_at: "2026-12-18T15:25:14.758558+00:00"
+generated_at: "2026-12-24T15:24:42.874326+00:00"
 ---
-This is the Las Vegas, NV office of Desert Valley Restoration, doing business here as Desert Valley Restoration Kyle Canyon-24/7 Emergency Plumbing and Water Damage Restoration. You can find us at 8485 Bellery Ave, Las Vegas, NV 89143, and the office's direct line is [(725) 262-3619](tel:+17252623619).
+This is the Las Vegas, NV office of Desert Valley Restoration, doing business here as Desert Valley Restoration Kyle Canyon-24/7 Emergency Plumbing and Water Damage Restoration. You can find us at 6605 Grand Montecito Pkwy Unit 100 Suite 100, Las Vegas, NV 89149, and the office's direct line is [(725) 262-3619](tel:+17252623619).
 
 The Las Vegas line is answered 24 hours a day, 7 days a week, so a call about water, fire, mold or storm damage reaches our team at any hour.
 
