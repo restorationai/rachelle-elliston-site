@@ -91,7 +91,7 @@ export const brand = {
   // GBP rating fields — synced from the live Google Business Profile by
   // scripts/sync_brand_reviews.py; never hand-edited (real ratings only).
   gbpRatingValue: "4.5",
-  gbpReviewCount: "135",
+  gbpReviewCount: "136",
   gbpReviews: [
     { author: "Peter", rating: 5, text: "So far everything has been really good working with these guys. I will keep updated along the process if anything changes, but am happy with Rudy and the guys so far that he has come to do a serious amount of work in the kitchen ceiling and upstairs bathroom. Guys are always on time and do good…", when: "December 2026" },
     { author: "Arthur", rating: 5, text: "Had water damage and they made my house as good as new!!!", when: "December 2026" },
