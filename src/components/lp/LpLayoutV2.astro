@@ -87,11 +87,11 @@ const steps: ProcessStep[] = customSteps ?? [
 
 const whyItems = [
   { Icon: Bell, label: "24/7 Emergency Response" },
-  { Icon: HousePlus, label: "We Help You Find Experts Who Know What to Do in an Emergency" },
+  { Icon: HousePlus, label: "A Trained Crew That Knows What to Do" },
   { Icon: ShieldCheck, label: "Insurance-Friendly Support" },
   { Icon: BadgeCheck, label: "High-Quality Services" },
   { Icon: FileCheck, label: "On-Site Home Assessments" },
-  { Icon: Headphones, label: "Instant Access to Restoration Pros" },
+  { Icon: Headphones, label: "A Real Person Answers Your Call" },
 ];
 
 const heroTrust = [
@@ -229,12 +229,11 @@ const displayPhoneRaw = (brand as any).adsTrackingPhoneRaw ?? brand.phoneRaw;
       <!-- Feature: image left + content right -->
       <section class="bg-gray-100 py-16 md:py-20">
         <div class="container-wide grid md:grid-cols-2 gap-10 items-center">
-          <div class="rounded-lg overflow-hidden bg-gray-200 aspect-[4/3]">
-            {featureImageUrl
-              ? <img src={featureImageUrl} alt={`${serviceLabel} team and equipment`} class="w-full h-full object-cover" loading="lazy" />
-              : <div class="w-full h-full flex items-center justify-center text-gray-400 text-sm">Service Photo</div>
-            }
-          </div>
+          {featureImageUrl && (
+            <div class="rounded-lg overflow-hidden bg-gray-200 aspect-[4/3]">
+              <img src={featureImageUrl} alt={`${serviceLabel} team and equipment`} class="w-full h-full object-cover" loading="lazy" />
+            </div>
+          )}
           <div>
             <div class="text-xs font-black uppercase tracking-widest mb-2" style={`color:${PINK}`}>24/7 Support</div>
             <h2 class="text-gray-900 text-2xl md:text-3xl font-black mb-4 mt-0 leading-tight">{bodyContent.heading}</h2>
@@ -258,14 +257,13 @@ const displayPhoneRaw = (brand as any).adsTrackingPhoneRaw ?? brand.phoneRaw;
             <div class="text-xs font-black uppercase tracking-widest mb-2" style={`color:${PINK}`}>Why Choose Us</div>
             <h2 class="text-gray-900 text-2xl md:text-3xl font-black mb-4 mt-0">Support You Can Rely On</h2>
             <p class="text-gray-600 mb-6 leading-relaxed">
-              Disasters don't wait for convenient timing, and neither do we. We connect you with trusted, licensed professionals who respond to water, fire, mold, and storm emergencies with speed and expertise. From your first call, you'll speak with a knowledgeable team member who provides clear guidance.
+              Disasters don't wait for convenient timing, and neither do we. Our own local team responds fast and does the work, from the first call to the final repair. From your first call, you'll speak with a knowledgeable team member who provides clear guidance.
             </p>
-            <div class="rounded-lg overflow-hidden bg-gray-200 aspect-[4/3]">
-              {supportImageUrl
-                ? <img src={supportImageUrl} alt={`${serviceLabel} drying equipment`} class="w-full h-full object-cover" loading="lazy" />
-                : <div class="w-full h-full flex items-center justify-center text-gray-400 text-sm">Equipment Photo</div>
-              }
-            </div>
+            {supportImageUrl && (
+              <div class="rounded-lg overflow-hidden bg-gray-200 aspect-[4/3]">
+                <img src={supportImageUrl} alt={`${serviceLabel} drying equipment`} class="w-full h-full object-cover" loading="lazy" />
+              </div>
+            )}
           </div>
           <div>
             <ul class="space-y-4 list-none pl-0 mb-6">
@@ -293,7 +291,7 @@ const displayPhoneRaw = (brand as any).adsTrackingPhoneRaw ?? brand.phoneRaw;
             <div class="text-xs font-black uppercase tracking-widest mb-2" style={`color:${PINK}`}>How It Works</div>
             <h2 class="text-gray-900 text-2xl md:text-3xl font-black mb-4 mt-0">An Easy Process With Support</h2>
             <p class="text-gray-600 mb-6 leading-relaxed">
-              From your first call, we connect you with local restoration experts who assess the damage and begin recovery. You'll be connected with professionals who guide you through what to expect and answer your questions.
+              From your first call, our team comes out, checks the damage and starts the work. We walk you through what to expect and answer your questions along the way.
             </p>
             <div class="flex flex-col sm:flex-row gap-3">
               <a href={`tel:${displayPhoneRaw}`} class="inline-flex items-center justify-center gap-2 text-white font-bold px-6 py-3 rounded-md text-sm no-underline" style={`background:${PINK}`}>
@@ -327,7 +325,7 @@ const displayPhoneRaw = (brand as any).adsTrackingPhoneRaw ?? brand.phoneRaw;
             <div>
               <div class="text-xs font-black uppercase tracking-widest mb-2" style={`color:${PINK}`}>Don't Wait, Get Help Now</div>
               <p class="text-white font-semibold text-lg mb-0 max-w-xl">
-                Speak with a restoration specialist who can assess your situation and connect you with emergency services right away.
+                Talk to our team now and we can get started on your home right away.
               </p>
             </div>
             <a href={`tel:${displayPhoneRaw}`} class="flex-shrink-0 inline-flex items-center gap-2 text-white font-bold px-8 py-4 rounded-md whitespace-nowrap no-underline" style={`background:${PINK}`}>
