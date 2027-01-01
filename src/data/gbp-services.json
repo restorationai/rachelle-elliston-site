@@ -1,5 +1,6 @@
 {
   "basement-flooding-cleanup": [
+    "Basement Dehumidification",
     "Basement Flood Cleanup",
     "Below Grade Waterproofing",
     "Flooded Basement Cleanup"
@@ -123,6 +124,7 @@
     "Black Mold Removal",
     "Crawl Space Mold Removal",
     "Emergency Mold Removal",
+    "HEPA Vacuuming",
     "Mold Removal Behind Walls"
   ],
   "odor-removal": [
@@ -139,20 +141,28 @@
     "Soot Removal"
   ],
   "storm-damage-restoration": [
-    "Emergency Board Up",
+    "Board Up",
+    "Door Board Up",
+    "Emergency Roof Tarp",
+    "Emergency Roof Tarping",
     "Emergency Storm Damage Repair",
     "Emergency Tarping",
     "Hurricane Damage Restoration",
     "Storm & Wind Damage Restoration",
-    "Wind Damage Repair"
+    "Wind Damage Repair",
+    "Window Board Up"
   ],
   "textile-restoration": [
     "Textiles"
+  ],
+  "trauma-scene-cleanup": [
+    "Crime Scene Cleanup"
   ],
   "water-damage-restoration": [
     "24-Hour Emergency Water Damage",
     "Carpet Water Damage",
     "Carpet Water Extraction",
+    "Dehumidification",
     "Hardwood Floor Water Damage",
     "Laminate Floor Water Damage",
     "Water Damage Cleanup",
